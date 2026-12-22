@@ -100,6 +100,8 @@ def recommend_games(game_description, number_of_results, game_embeddings, cleane
 @app.route("/result.html", methods=["GET", "POST"])
 def home():
     print("home")
+    if request.method == "GET":
+        return render_template("index.html")
     if request.method == "POST":
         genre = escape(request.form.get("genre"))
         scrape_amount = request.form.get("scrape_amount")
