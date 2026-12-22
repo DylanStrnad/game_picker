@@ -2,11 +2,12 @@ import json
 import multiprocessing
 from pathlib import Path
 
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, jsonify, render_template, request
 from markupsafe import escape
 from scrapy.crawler import CrawlerProcess
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
+
 from .spiders.collect_steam_games import InfinitePageSpider
 
 app = Flask(__name__)
@@ -56,7 +57,7 @@ def crawl_page(genre, scrape_amount, review_score):
     worker.start()
     worker.join()
     if worker.exitcode != 0:
-        raise RuntimeError(f"Crawler process failed with exit code {worker.exitcode}")
+        raise RuntimeError(f"Crawler process failed {worker.exitcode}")
     print("Crawl finished")
 
 
@@ -113,16 +114,16 @@ def home():
         game_embeddings, cleaned_data = clean_data_and_embed()
         results = recommend_games(game_description, number_of_results, game_embeddings, cleaned_data)
         return render_template("results.html", results=results)
-    #return render_template("index.html")
+    # return render_template("index.html")
     return render_template("results.html")
 
 
-#returns json to genre_dropdown.js
+# returns json to genre_dropdown.js
 @app.route("/games_tags.json", methods=["GET", "POST"])
 def getGameTags():
     altered_tag_data = tag_data
     return jsonify(altered_tag_data)
-    
+
 
 # if __name__ == "__main__":
 #     while True:

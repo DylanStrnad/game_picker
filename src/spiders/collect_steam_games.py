@@ -3,7 +3,15 @@ from scrapy.selector import Selector
 from scrapy.spiders import CrawlSpider
 
 review_scores_index = {
-    "Overwhelmingly Negative": 0, "Very Negative": 1, "Negative": 2, "Mostly Negative": 3, "Mixed": 4, "Mostly Positive": 5, "Positive": 6, "Very Positive": 7, "Overwhelmingly Positive": 8
+    "Overwhelmingly Negative": 0,
+    "Very Negative": 1,
+    "Negative": 2,
+    "Mostly Negative": 3,
+    "Mixed": 4,
+    "Mostly Positive": 5,
+    "Positive": 6,
+    "Very Positive": 7,
+    "Overwhelmingly Positive": 8,
 }
 
 
@@ -31,7 +39,7 @@ class InfinitePageSpider(CrawlSpider):
     }
     print("custom_settings")
 
-    def __init__(self, tag_id="", scrape_amount=50, review_score='Mixed', **kwargs):
+    def __init__(self, tag_id="", scrape_amount=50, review_score="Mixed", **kwargs):
         self.start_urls = [f"https://store.steampowered.com/search/?hwtype=0&tags={tag_id}"]
         self.scrape_amount = scrape_amount
         # print("scrape_amount: ", scrape_amount)
@@ -66,7 +74,7 @@ class InfinitePageSpider(CrawlSpider):
                 selector = Selector(text=content)
                 matches = selector.css("a.search_result_row")
 
-                if int(len(matches)) >= int(self.scrape_amount):
+                if len(matches) >= int(self.scrape_amount):
                     print("scrape_amount: ", self.scrape_amount)
                     break
 
@@ -104,6 +112,6 @@ class InfinitePageSpider(CrawlSpider):
         reviews = response.css("span.game_review_summary.positive::text").get()
         image = response.css("img.game_header_image_full::attr(src)").get()
         if reviews is None:
-            return # skip games with no reviews
+            return  # skip games with no reviews
         if review_scores_index[reviews] >= review_scores_index[self.review_score]:
             yield {"game": name, "genre": genre, "tags": tags, "reviews": reviews, "image": image}

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
-<body class="background"> 
+<body class="background">
     <form action="/result.html" method="post">
         <div class="p-3 mb-2 game-picker-gradient">
             <h1 class="title">Steam Game Recommender</h1>
@@ -17,7 +17,7 @@
                 <p> what genre of game do you want to play?</p>
                 <select name="genre" id="genre_dropdown"> </select>
             </div >
-        
+
             <div class="text-box-container">
                 <p> how many games do you want to scrape? (More will take longer, but can provide more accurate results) </p>
                 <select name="scrape_amount" required>
@@ -58,7 +58,7 @@
             <input type="submit" value="Submit" class="submit">
         </div>
     </form>
-        
+
 
 </body>
 </html>
