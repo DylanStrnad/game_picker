@@ -18,4 +18,4 @@ COPY . /app
 # Sync the project
 RUN uv sync --frozen
 
-CMD [ "python", "example_project/foo.py" ]
+CMD [ "uv", "run", "flask", "--app", "src/tutorial/__init__:app", "run" ]
